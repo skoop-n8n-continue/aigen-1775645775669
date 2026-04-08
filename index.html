@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Clock App</title>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="stylesheet" href="styles.css?v=k9p4x2">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <img src="assets/clock-icon.png?v=k9p4x2" alt="Clock Icon" id="app-logo">
+                <h1>TimeKeeper</h1>
+            </div>
+            <button id="theme-toggle" aria-label="Toggle Theme">
+                <span class="icon">🌙</span>
+            </button>
+        </header>
+
+        <main>
+            <div class="clock-card">
+                <div class="analog-clock">
+                    <div class="face">
+                        <div class="hand hour" id="hour-hand"></div>
+                        <div class="hand minute" id="min-hand"></div>
+                        <div class="hand second" id="sec-hand"></div>
+                        <div class="center-dot"></div>
+                        <div class="markers">
+                            <!-- Markers will be added via JS or CSS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="digital-display">
+                    <div id="time" class="time">00:00:00</div>
+                    <div id="date" class="date">Monday, January 1, 2026</div>
+                </div>
+            </div>
+
+            <div class="extra-features">
+                <div class="feature">
+                    <span class="label">Timezone</span>
+                    <span id="timezone" class="value">UTC</span>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 TimeKeeper. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="script.js?v=k9p4x2"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+:root {
+    --primary-color: #00b7af;
+    --dark-bg: #10181f;
+    --light-bg: #ffffff;
+    --secondary-text: #6a7071;
+    --card-bg: #ffffff;
+    --text-color: #10181f;
+    --transition-speed: 0.3s;
+}
+
+[data-theme="dark"] {
+    --card-bg: #1a252f;
+    --text-color: #ffffff;
+    --light-bg: #10181f;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--text-color);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo img {
+    width: 32px;
+    height: 32px;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+#theme-toggle {
+    background: var(--card-bg);
+    border: 1px solid var(--secondary-text);
+    color: var(--text-color);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all var(--transition-speed);
+}
+
+#theme-toggle:hover {
+    transform: scale(1.1);
+    border-color: var(--primary-color);
+}
+
+.clock-card {
+    background-color: var(--card-bg);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    transition: background-color var(--transition-speed);
+}
+
+.analog-clock {
+    width: 240px;
+    height: 240px;
+    border: 8px solid var(--primary-color);
+    border-radius: 50%;
+    position: relative;
+    padding: 10px;
+}
+
+.face {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    border-radius: 4px;
+    transition: transform 0.5s cubic-bezier(0.4, 2.3, 0.3, 1);
+}
+
+.hour {
+    width: 6px;
+    height: 25%;
+    background-color: var(--text-color);
+    z-index: 3;
+}
+
+.minute {
+    width: 4px;
+    height: 35%;
+    background-color: var(--secondary-text);
+    z-index: 2;
+}
+
+.second {
+    width: 2px;
+    height: 40%;
+    background-color: var(--primary-color);
+    z-index: 4;
+}
+
+.center-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+.digital-display {
+    text-align: center;
+}
+
+.time {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+}
+
+.date {
+    color: var(--secondary-text);
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.extra-features {
+    display: flex;
+    justify-content: center;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--secondary-text);
+}
+
+.value {
+    font-weight: 600;
+}
+
+footer {
+    text-align: center;
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+    .analog-clock {
+        width: 180px;
+        height: 180px;
+    }
+    .time {
+        font-size: 2.5rem;
+    }
+}
